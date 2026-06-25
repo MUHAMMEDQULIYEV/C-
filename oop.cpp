@@ -1,5 +1,6 @@
 #include <iostream>
 #include<vector>
+#include <memory>
 using namespace std;
 class Animal
 {
@@ -28,10 +29,19 @@ public:
         cout<<"cik cik";
       }
 };
+class footbal
+{ 
+    Striker()
+    {
+        cout<<"Striker Created";
+    }
+}
+
+
 
 int main() {
     // Creating an array of Animal pointers pointing to different derived objects
-    std::vector<Animal*> zoo;
+    std::vector<unique_ptr<Animal*>> zoo;   
     
     zoo.push_back(new Dog());
     zoo.push_back(new Cat());
@@ -44,10 +54,7 @@ int main() {
         animal->speak(); 
     }
 
-    // Clean up memory
-    for (Animal* animal : zoo) {
-        delete animal;
-    }
+    
 
     return 0;
 }
